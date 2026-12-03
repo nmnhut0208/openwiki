@@ -1,21 +1,29 @@
 ---
 type: orientation-guide
 title: OpenWiki Quickstart
-description: Entry-point orientation for a coding agent working on the OpenWiki CLI codebase, with a task-routing map into the architecture, workflow, concept, operations, integration, and testing pages.
+description: Entry-point orientation for a coding agent working on the OpenWiki CLI codebase, with a task-routing map into the architecture, workflow, concept, operations, integration, and testing pages, including a route for dependency-security patching.
 tags: [openwiki, quickstart, cli, orientation, task-routing, deepagents]
 sources:
   - id: openwiki-source-fe40bdf5ac5a95cc1c252b13
     resource: repo://.changeset/openrouter-base-url.md
+  - id: openwiki-source-03e6ffdf1f1f34d1be5951da
+    resource: repo://.trivyignore
   - id: openwiki-source-f317ee207e1653d2033c81a4
     resource: repo://CONTRIBUTING.md
   - id: openwiki-source-c45a528335f5cf7306567dc9
     resource: repo://evals/deepswe/README.md
   - id: openwiki-source-949522a1dfce74920badb2b6
     resource: repo://evals/ledger/README.md
+  - id: openwiki-source-d9da31b32fa9d32e1fa4564b
+    resource: repo://examples/openwiki-update.gitlab-ci.yml
   - id: openwiki-source-5b54a58d1b51cd490b0e7162
     resource: repo://package.json
+  - id: openwiki-source-40275cb92c3610938f16ade3
+    resource: repo://pnpm-workspace.yaml
   - id: openwiki-source-23775c3de52f3ab95a13cb8b
     resource: repo://README.md
+  - id: openwiki-source-0ad86abe7202c4e4d6897f34
+    resource: repo://src/agent/agent-backend.ts
   - id: openwiki-source-a953060a04ccefcf777de48e
     resource: repo://src/agent/index.ts
   - id: openwiki-source-6cb3236b8c1412a26d832fcf
@@ -48,10 +56,14 @@ sources:
     resource: repo://src/integrations/install/registry.ts
   - id: openwiki-source-349c953869b025f9d4935470
     resource: repo://src/platform/language.ts
-generated: { by: "openwiki/0.9.0", at: "2026-11-11T08:06:00.631Z" }
+  - id: openwiki-source-0770fdf80fcdcaa96b06ee77
+    resource: repo://test/agent/conversation-history-offload.test.ts
+  - id: openwiki-source-619574be5673e1bc96e66fd0
+    resource: repo://test/gitlab-example-security.test.ts
+generated: { by: "openwiki/0.9.0", at: "2026-12-03T08:07:45.574Z" }
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-11T08:06:00.631Z
+    at: 2026-12-03T08:07:45.574Z
 ---
 
 # OpenWiki Quickstart
@@ -172,7 +184,7 @@ the canonical wiki pages; each one links into the deeper source map.
 | I want to…                                                                                                          | Read                                                        |
 | ------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
 | Get the top-level picture of how the CLI, agent, modes, resumable generation, Claims, finalization, connectors, and the visualizer fit together | [Architecture Overview](./architecture/overview.md) |
-| Understand the agent runtime: model provider resolution, the DeepAgents graph, the sandboxed docs-only filesystem, middleware, stream parsing, and the native repository runner's planner and page workers | [Agent Runtime, Models, and Middleware](./architecture/agent-runtime.md) |
+| Understand the agent runtime: model provider resolution, the DeepAgents graph, the sandboxed docs-only filesystem, middleware, stream parsing, the native repository runner's planner and page workers, the conversation-history mount, and the agent-backend glob-safety pre-validation (parenthesized-pattern rejection and `MAX_GLOB_BRACE_NESTING` brace-nesting caps) | [Agent Runtime, Models, and Middleware](./architecture/agent-runtime.md) |
 | Find which subsystem lives where under `/src`                                                                       | [Source Map](./architecture/source-map.md)          |
 
 ### Learn the core concepts
@@ -202,7 +214,8 @@ the canonical wiki pages; each one links into the deeper source map.
 | Look up CLI commands and flags (init/update, mode, print, integrations, visualize, schedule) | [CLI Reference](./operations/cli-reference.md)        |
 | Understand environment loading, the `~/.openwiki` state directory, provider/token/reasoning settings, and secret sanitization | [Configuration and Environment](./operations/configuration.md) |
 | Override a hosted provider base URL — for example, retarget OpenRouter at a regional endpoint via `OPENROUTER_BASE_URL` (overridable alongside each provider's key; `--debug` OpenRouter request capture follows the overridden URL) | [Model Providers and Credentials](./concepts/model-providers.md) and [Configuration and Environment](./operations/configuration.md) |
-| Set up scheduled self-update in CI and the docs-PR workflow                                  | [CI Scheduling and Self-Update](./operations/ci-scheduling.md) |
+| Set up scheduled self-update in CI and the docs-PR workflow, including the GitLab CI example's secure push-credential handling (ephemeral `credential.helper`, quoted heredoc, bare-host push URL)                                  | [CI Scheduling and Self-Update](./operations/ci-scheduling.md) |
+| Patch a transitive dependency vulnerability — `pnpm-workspace.yaml` overrides, the `minimumReleaseAgeExclude` admission list, and `.trivyignore` source-level mitigations for upstream CVEs that lack a patched release | [Dependency Security and Vulnerability Overrides](./operations/dependency-security.md) |
 
 ### Integrate with other tools
 
@@ -216,7 +229,7 @@ the canonical wiki pages; each one links into the deeper source map.
 
 | I want to…                                                | Read                                           |
 | --------------------------------------------------------- | ---------------------------------------------- |
-| Understand the test layout and how to run and scope tests | [Testing Guide](./testing/overview.md) |
+| Understand the test layout and how to run and scope tests (including the conversation-history-offload glob-safety and gitlab-example-security suites) | [Testing Guide](./testing/overview.md) |
 | Understand the LEDGER longitudinal evaluation framework and DeepSWE evaluation harness | [Evaluation Systems](./testing/evals.md) |
 
 ## Where OpenWiki keeps its state

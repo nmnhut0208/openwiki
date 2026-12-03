@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:077a64378d85b02c243e4ad371b8f3853783538d17d77d87aa4a9f65011779a2",
+  "claims": [
+    {
+      "id": "claim_4be8f7ad74ed4ceb9e9c0821a98734b7",
+      "statement": "The overrides block in pnpm-workspace.yaml force-pins vulnerable transitive dependencies to patched versions in response to Dependabot, pnpm audit, and Trivy findings, replacing the resolved version everywhere a package appears transitively.",
+      "evidence": [
+        {
+          "resource": "repo://pnpm-workspace.yaml#L10-L53",
+          "version": "repo-lines-v1:sha256:9910fabc343d48a68b7f96123478fce4dc7fdc0c51f0d746140e7ac5c31dc96d:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAyYTZlMTEzZTdkMjUwMTlmZGNmZDViOGJlMDA4YThlMTRkOWU4ZDA4OWYxMzk2ZGE5NTdkNjQ3ODdkNDc1YmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU3NThiM2I0YjliZjE5ZmMxZDE5Mjc1MTllMjllYmI0MzBhM2RhMThlZTExOGUyMmNjODBiNDVmMWE1MzBhNTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc1NWU0NWE4M2M1NWFlZTFmMTZhMzQwNThhNzQ4ZWI1NWM3ZThmYTdlOTgyZjg2MGYxZjM3NjE0NjU1ZTk4ZGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjllYTU1NDFiNDk4OWVhMGMwMWNiMDMxMGIyMDE3YjRhZTlkMjFlMzkyZDZmZjk0ZGQyNzlhNDBlZmQ1YmViODAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c5a5cfbe068141b2b6452f45a15ee3aa",
+      "statement": "allowBuilds in pnpm-workspace.yaml permits only better-sqlite3 and esbuild to execute build scripts; all other packages requesting a build are blocked.",
+      "evidence": [
+        {
+          "resource": "repo://pnpm-workspace.yaml#L1-L3",
+          "version": "repo-lines-v1:sha256:1a8b92c29d763317ae8b609725fa83d08b626a8ce1aad11e42f4795112cbed7c:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTkyYTY3MDdkZWNkMTU5MTk5YzkzNDU5NTgwZjg2MWMwOGVmMmRlZDdlNWQ3OTUwZjY3MTVlMTY0NmJiYTQxZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTU4NDJiMzc3NjVjZjg5YmQxMmJmYzdmMTlhYjFiNjQ0ODc3OWJmNjBiOWJmODU5YTg3ZDU2YWVkNTgxNTM2MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTQ0OGEwYmFlYzFmNjk4MGY1ZDU4ZGUzMTE2YzliZTgzZjZjMzdjZjQ5MzA2NTRjMmU3MWVlNzNkNDY2ZDVlMSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_f6440fd11cc14483a0c14714bd8baf8f",
+      "statement": "minimumReleaseAge is set to 10080 minutes (one week) to delay installing newly published versions so a compromised release can be detected and pulled before entering the tree; minimumReleaseAgeExclude exempts specific freshly-patched and frequently-shipping versions from that hold.",
+      "evidence": [
+        {
+          "resource": "repo://pnpm-workspace.yaml#L54-L86",
+          "version": "repo-lines-v1:sha256:c297b28a53c8a7025715157e976edef4df94e768440c8d239d5b65d327a0d80b:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZjYTk4YzI3NDRjNTk1ZmY5NjAzOWJjNDkyYzIyZmI2ZTg2MTE4MjZjNGVkYWNiMTI0OTBlN2NlOTZmYzdmM2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRhMmMwODI5NmZkYzZmZTQ4ZmRkZTA3YTU5YTNlM2Y1NjczYTM1YTNmZDJkN2RhYTg0YjJiZTkxZDhiYjhjYmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ4YTAzODdiYzg4MjY3MzhhZGFjYmIyZTU2Mzk1N2ZiNzU3M2ViZWJhOGU4OTQ4YmMxYTU2NzIwMDYzYjAzYzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_14865a005d834a64a0e5a35ba434a2bf",
+      "statement": "js-yaml is pulled in only by @changesets/cli with both majors coexisting in the tree, so the overrides pin each major independently via js-yaml@3 and js-yaml@4 selectors to fix GHSA-5p4m-2wfm-xmqj.",
+      "evidence": [
+        {
+          "resource": "repo://pnpm-workspace.yaml#L11-L15",
+          "version": "repo-lines-v1:sha256:49dc4b70558ccf35a0d6786d6f6813035aaf6badaefefe14288884e1cb7565da:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzFiOWJlZTA5N2I2YmE1MGYxNzk2Yzc1MDBlYjA0NDY5ZjNiYTI1MTdlNDFkODNlM2I4NjY5YWU0NWE2YmU2NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjlmMDJmOWFiNDRhOTcxYTkxNzE3MzE3YWJkODQyZWQzMGVhZjQxNjBmMTYyMTQ5OTNmYjRjMzczMmU4NDU4YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmFmZDY5NzkzMzEzNmZlOWFlMTQyYzQ5MmJhZWFmMTg4MjIzMDE5NjBhNTZiYTczODc3NWIzZDFlOTZlZjM3ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmM4N2U5NmVhMTc1M2Y3MjY4NDE4ZTJmNWI2YzkwZjc5YzFlMGM0YmU4YzUyYjY1ZWRjM2E1ZWZmNTEwZGY2MyJ9"
+        },
+        {
+          "resource": "repo://pnpm-workspace.yaml#L41-L42",
+          "version": "repo-lines-v1:sha256:38faa14b54ded57a70ebafae026bb67d439c874289b9b10e1df615bb6ed34fdd:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjE4MGZmZjYzYmM5ZDA5ZTdlMTk5ZDMwYWIwNmE4NzZmZDkzMDI3YzcyODBiMzc0NmVmNjdlOTMzMzUwYTE5NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWFhNzMxMGU5ZmU5YWE1M2U0NTFjZGJmNDIwZjI4NWUyNmRmMmIxYWQ4NDRmZjQxMDVjODkwYmU3NDgwNTA2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTU1OTI2MzNlNzUxNjc5MWMxN2NjYTBjNjIzNGQyMzFjZjk1NWM5ZDBkZmI2NDFkYWFjYTg1NGE2MzA5MTY5NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDNlODUxNjQ0NjVmZWIxMzQwMTU0Y2E3MzNjOWQ3MGU0ZGE4ZmU3ZTQ4ZjgwNWJlZDNlZmI4Mjg3OTFkNmRkNiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_2b4b0cb67550476893353441645f714c",
+      "statement": "fast-uri enters the published runtime transitively through @modelcontextprotocol/sdk -> ajv, so the fast-uri override (pinned to 3.1.9) is what forces the patched version into the resolution rather than a direct range bump.",
+      "evidence": [
+        {
+          "resource": "repo://pnpm-workspace.yaml#L11-L14",
+          "version": "repo-lines-v1:sha256:66ea0418aebed5e3e3327549438a2425ad5e63f81b3ec0fff27f841b30bb5b72:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzFiOWJlZTA5N2I2YmE1MGYxNzk2Yzc1MDBlYjA0NDY5ZjNiYTI1MTdlNDFkODNlM2I4NjY5YWU0NWE2YmU2NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDk0MjFjZDNkZjE1YWVjNTQ3MGEwYTNkMzBjMTMzYWJjMmQ3NDNlODY1ODBkYThjNmZmNTkzNmM0ZTQzYzczZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmFmZDY5NzkzMzEzNmZlOWFlMTQyYzQ5MmJhZWFmMTg4MjIzMDE5NjBhNTZiYTczODc3NWIzZDFlOTZlZjM3ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjkyNmMxYjNkMWU2NjI5NzkwMDEzMzE3ZmJhYWE0MTkyZWJhMjQ2NzExOTk2NTk3NzczYWI1ZTRjM2I5MGM0ZiJ9"
+        },
+        {
+          "resource": "repo://pnpm-workspace.yaml#L39-L39",
+          "version": "repo-lines-v1:sha256:aabc0d02e6adebd5fa37f5e89f33967423081e64ad327343971578297c5f2cd0:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWFiYzBkMDJlNmFkZWJkNWZhMzdmNWU4OWYzMzk2NzQyMzA4MWU2NGFkMzI3MzQzOTcxNTc4Mjk3YzVmMmNkMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWFiYzBkMDJlNmFkZWJkNWZhMzdmNWU4OWYzMzk2NzQyMzA4MWU2NGFkMzI3MzQzOTcxNTc4Mjk3YzVmMmNkMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDM1NzU1YzBkNzM5MjE5Y2Y1YzZhOTZkNjIyYWNhMjRhYWZhYWU1NjY1MzM3NzAzZTFlNjA0YjVkNTNjYTEyMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWRmZWNmOWY3MTExNTRmZTk5NzhkNzg5NzJhMDAyNmVkNGVhNDA1MzcyMjdmZGI2YjY1M2I5ZjFhNzQ3NTU0MiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_7d920971002f4e56925c0375f4be5a05",
+      "statement": ".trivyignore records CVE-2026-93687 (a braces stack-exhaustion DoS with no patched release yet); the source-level mitigation in src/agent/agent-backend.ts bounds brace nesting via MAX_GLOB_BRACE_NESTING (100) and retains a RangeError fallback that converts a Maximum-call-stack overflow into a bounded model-facing error.",
+      "evidence": [
+        {
+          "resource": "repo://.trivyignore#L1-L5",
+          "version": "repo-lines-v1:sha256:07bc2972530a4d1ccc92fa75e3ccb72e1d7e81bf5515b32babedb467599bcaeb:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmQ0OWYzYTJmMzU2NmQxYjRiYzllMTdmZjJkOTM5Y2UxNDI2NDhmYjAxMDc5NzkxNjRiNWFiZjc4MTY3N2I2NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjk5NGVlN2E2ZTA0Y2RhMjFmN2VhM2M4ZGIwNDYzZDkzNzk2YTE0MzIyMDlmZWIwMjJlZGE3NDA1ZmMzMWMxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmU0MGYxYTVhNzhiMGE0MzUxNmNkZmNjZWRkZWYwNzRkMmQ3YTcxMWQyZmQzNzRlODQxMzgwNzljN2Q1ZDM1OSJ9"
+        },
+        {
+          "resource": "repo://src/agent/agent-backend.ts#L136-L158",
+          "version": "repo-lines-v1:sha256:9fdeff54ba9267b6374a067bd5c463389ef592a1dad7306676d00817e1499720:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5OWViZDk0N2UyN2IzZTQwN2E0NDkwZmIyZGIzNTFjN2NhY2EwNzdjZDI5MTkxZWFmMWZjZGZjMjNmY2VlYTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI5NThkMmY5MGM3NTA0MzMwMjY0ZDJlZTgzZDRiN2E5ZDIzZjM0OTI2OWI4YzQ4OTM1YmM2YTA5YzRjYTJlYzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://src/agent/agent-backend.ts#L18-L49",
+          "version": "repo-lines-v1:sha256:43d21d24299480c14bb8e8149aab72ff80892fe818966a5241f03db327b4d094:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlkYTYyMWY1YjU0M2JiYjIxMWQ1NWRlZDI0YTgyYzAxN2RmYjhmNDU5OWY1MmFhNjlkZWNmNjcxYzc2YTc5ZTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI4OTJjZGZiMWIxYWVlMjZkZWQ1YmUzYTNmNGNkMmNlM2RlOGQ3OTFmYmUzZGJmNzFiM2IyNDQ4YzMyZDE0MWEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2b674753e6fa417db6262fcac385910a",
+      "statement": ".trivyignore records CVE-2026-112366 (a picomatch repeated-extglob ReDoS with no patched release yet); the mitigation rejects any glob pattern or grep file filter containing a parenthesis before routing to any backend, covering the wiki backend, the /skills/ mount, and the /conversation_history/ mount.",
+      "evidence": [
+        {
+          "resource": "repo://.trivyignore#L7-L11",
+          "version": "repo-lines-v1:sha256:cd5b48644efdc1d498699cefc894c6d654b93579e3774454809743c6d680a69c:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDAyMTg5MmM4ZTRlZGE3MDgyYzY0YTY4YzgxODQ0MmM0ZDE1OGY1NzJkZTdiOWFiNDljOWE5MTI2NmJjZTM0OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTAyNDQ0NWU4NTJmOTUwMTllZWFmMDU0ZTkzOGU0YTU3NGMwMzJlYmNkYzk2MzNhZTYwMzNhNzY5OTYxNGUyYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjI3ZTdiNDI4NDdjNWRiYTFkNjI3NzE2OGY4ZDc2MWZmZjNjY2ZlMzczZjFjNDQxYmUzZGU4NzM0NGM2ZTM3MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://src/agent/agent-backend.ts#L118-L145",
+          "version": "repo-lines-v1:sha256:7f320390fb51733c3bf311ebaec6db3f52886d5ee97d22b448b1e336af51bec1:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3MmE0MjkzODJiMmUxNDcxOGUwZTM3YjA1NzBhOGExNzAyOTkxZmNkODQ5OGNkODQwNjBhOGJmNGYwNTAxN2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4ZGI3NDYwODE4MmNiN2NhNGQ5ZmJhNDlhMzk0OTlhN2YzOTA3YjRlYTAzM2IxNDkyYWQ1Y2YwYmVlZWVjZWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZlNGM2MTY1MTZmMDcyOTZmOGFhMzFiODVjNTVjYzVjOTNkNmI2Y2U3NjkyYWMwYjdjYzVlNDFlNDEwZGI1MTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUwNzVkNjIzYWNlZjIxMTM4MTViYzM3M2RmZjU4NzZmZmY0ZjRlMDRjMmNlYTIyNWU2MDU0ZjIyY2IxYmVkODkifQ"
+        },
+        {
+          "resource": "repo://src/agent/agent-backend.ts#L51-L57",
+          "version": "repo-lines-v1:sha256:c8fdc56dbacd7735646c315b2eae2452e87632085c61ce8c6320e7faf55f0939:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWVhNmUyMmRjY2I4MGU2ZTU4YWQ4MzM2NzMwMmJlZWE3YWQ1ZGNjMDJmNDBhNTczNmVkMjc2MDUzNjM0YjRiNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjZjZmQyMmIwZjEyNWRiODBlZGRiMjQxMmJhMmNlM2E2MjcyOTBjNDdjYWZlMjNjNDUzZWMxZjJjMjA0MmZiYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjYyYzRmZmVkYzU3NjM1NmZjOWVkYTk3YTY1NjczNTVhMWI5NmQ3NDc1OTQxMTIxYzRlNzEwNjk4NjJkNDg2NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWZlZTMwNGFhYmQyODhmYjZmMWE5OTVhZTAxYmU5MmMzNTZhZDUyNWZhNzQwZWE4MjZjYWRiZjIxODNhYzIwMiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_a4a90f4cfe2741889bca6ebdb4732ee4",
+      "statement": "A pnpm override forces a patched version into the dependency resolution when a fixed release exists, whereas a .trivyignore entry acknowledges an unpatchable CVE mitigated at the source level; the two are complementary, not interchangeable.",
+      "evidence": [
+        {
+          "resource": "repo://.trivyignore",
+          "version": "repo-file-v1:sha256:9354ffe4bb274f4ee9795f85911fd0c8a7176dacb029c6bc93abe53059107f2c"
+        },
+        {
+          "resource": "repo://pnpm-workspace.yaml#L10-L53",
+          "version": "repo-lines-v1:sha256:9910fabc343d48a68b7f96123478fce4dc7fdc0c51f0d746140e7ac5c31dc96d:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAyYTZlMTEzZTdkMjUwMTlmZGNmZDViOGJlMDA4YThlMTRkOWU4ZDA4OWYxMzk2ZGE5NTdkNjQ3ODdkNDc1YmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU3NThiM2I0YjliZjE5ZmMxZDE5Mjc1MTllMjllYmI0MzBhM2RhMThlZTExOGUyMmNjODBiNDVmMWE1MzBhNTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc1NWU0NWE4M2M1NWFlZTFmMTZhMzQwNThhNzQ4ZWI1NWM3ZThmYTdlOTgyZjg2MGYxZjM3NjE0NjU1ZTk4ZGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjllYTU1NDFiNDk4OWVhMGMwMWNiMDMxMGIyMDE3YjRhZTlkMjFlMzkyZDZmZjk0ZGQyNzlhNDBlZmQ1YmViODAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_366614626f3d4f1984632e8a7da1ee45",
+      "statement": "Both .trivyignore entries carry maintenance instructions to remove the ignore exception and the corresponding source-level workaround once a fixed release of the vulnerable package exists.",
+      "evidence": [
+        {
+          "resource": "repo://.trivyignore#L1-L5",
+          "version": "repo-lines-v1:sha256:07bc2972530a4d1ccc92fa75e3ccb72e1d7e81bf5515b32babedb467599bcaeb:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmQ0OWYzYTJmMzU2NmQxYjRiYzllMTdmZjJkOTM5Y2UxNDI2NDhmYjAxMDc5NzkxNjRiNWFiZjc4MTY3N2I2NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjk5NGVlN2E2ZTA0Y2RhMjFmN2VhM2M4ZGIwNDYzZDkzNzk2YTE0MzIyMDlmZWIwMjJlZGE3NDA1ZmMzMWMxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmU0MGYxYTVhNzhiMGE0MzUxNmNkZmNjZWRkZWYwNzRkMmQ3YTcxMWQyZmQzNzRlODQxMzgwNzljN2Q1ZDM1OSJ9"
+        },
+        {
+          "resource": "repo://.trivyignore#L7-L11",
+          "version": "repo-lines-v1:sha256:cd5b48644efdc1d498699cefc894c6d654b93579e3774454809743c6d680a69c:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDAyMTg5MmM4ZTRlZGE3MDgyYzY0YTY4YzgxODQ0MmM0ZDE1OGY1NzJkZTdiOWFiNDljOWE5MTI2NmJjZTM0OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTAyNDQ0NWU4NTJmOTUwMTllZWFmMDU0ZTkzOGU0YTU3NGMwMzJlYmNkYzk2MzNhZTYwMzNhNzY5OTYxNGUyYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjI3ZTdiNDI4NDdjNWRiYTFkNjI3NzE2OGY4ZDc2MWZmZjNjY2ZlMzczZjFjNDQxYmUzZGU4NzM0NGM2ZTM3MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_96670a3ddf55423fbb14d5fdb17bded1",
+      "statement": "The parenthesis-rejection mitigation for the unpatched picomatch ReDoS is shipped as a user-facing changeset instructing users to reject parenthesized glob patterns and grep file filters in favor of simple wildcards or separate searches.",
+      "evidence": [
+        {
+          "resource": "repo://.changeset/safe-file-glob-patterns.md",
+          "version": "repo-file-v1:sha256:ea3880f49dced795fff54dc89544e2378c90e6d8fd1b77716ea5c6ec867137d5"
+        }
+      ]
+    },
+    {
+      "id": "claim_50571c981b0b48998fd990a23abbe144",
+      "statement": "The GitLab CI ephemeral credential-helper mitigation for push-credential leakage is a separate source-level control for a non-dependency operational risk, documented in the CI Scheduling page rather than handled by a package override.",
+      "evidence": [
+        {
+          "resource": "repo://.changeset/quiet-gitlab-credentials.md",
+          "version": "repo-file-v1:sha256:ebc02ca96fd40a1aafa3a0d36125e32acd46f5c7b40517073719519e9ac4e9e6"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-03T08:07:45.574Z"
+  }
+}

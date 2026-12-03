@@ -15,6 +15,8 @@ tags:
     pmset,
   ]
 sources:
+  - id: openwiki-source-3c0400fdd30d346d70175158
+    resource: repo://.changeset/quiet-gitlab-credentials.md
   - id: openwiki-source-6d4b4e707b8d60b6ccfa3425
     resource: repo://.github/workflows/openwiki-update.yml
   - id: openwiki-source-aef084bf3022fb942ad29b90
@@ -35,12 +37,14 @@ sources:
     resource: repo://src/config/constants.ts
   - id: openwiki-source-c923e23504de7a6af7799a24
     resource: repo://src/scheduling/schedules.ts
+  - id: openwiki-source-619574be5673e1bc96e66fd0
+    resource: repo://test/gitlab-example-security.test.ts
   - id: openwiki-source-7cf549510278a62e11ae8280
     resource: repo://test/scheduling/schedules.test.ts
-generated: { by: "openwiki/0.7.1", at: "2026-10-07T08:10:39.081Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-03T08:07:45.574Z" }
 verified:
-  - by: openwiki/0.7.3
-    at: 2026-11-02T08:07:01.639Z
+  - by: openwiki/0.9.0
+    at: 2026-12-03T08:07:45.574Z
 ---
 
 # CI Scheduling and Self-Update
@@ -189,6 +193,47 @@ package. The OpenWiki repository also runs its own release pipeline in
 `.github/workflows/release.yml`, the npm trusted-publishing pipeline; the
 examples above are what an external repository should copy, and the live repo
 runs both workflows separately.
+
+### GitLab CI secure push credentials
+
+The GitLab example pushes the update branch without ever embedding the token in a
+git remote URL. Earlier forms wrote `https://oauth2:$TOKEN@host/...` directly into
+the push URL, which leaks the credential into `git remote` configuration, reflog
+output, and shell tracing. The current example keeps the token out of git's stored
+configuration and traced commands entirely:
+
+1. **Ephemeral credential helper.** The push block writes a small credential
+   helper script to a `mktemp` file, `chmod 700`s it, and `trap`s `rm -f` on
+   `EXIT` so the file is removed even if the step aborts. The push itself runs
+   `git -c credential.helper= -c credential.helper="$credential_helper"`, which
+   first clears any inherited helpers and then registers the ephemeral one for
+   that single `git push` invocation. The token is therefore supplied only for
+   that push and never persists in remote configuration.
+2. **Quoted heredoc, get-only.** The helper is written with a quoted heredoc
+   (`<<'EOF'`) so the `$OPENWIKI_GITLAB_TOKEN` reference is *not* expanded at
+   write time — it is expanded later, only when git invokes the helper. The
+   helper emits `username=oauth2` and `password=$OPENWIKI_GITLAB_TOKEN`
+   exclusively on a `get` request, so the credential is produced only when git
+   asks for it.
+3. **Tracing disabled around the helper.** The whole push block runs under
+   `set +x`, so the credential helper (which can read the token) is not echoed
+   under shell tracing.
+4. **Bare-host push URL.** The push target is the bare-host URL
+   `https://${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git` — no embedded credentials
+   — with the token supplied by the helper.
+
+The merge request itself is opened through the GitLab REST API with
+`PRIVATE-TOKEN: ${OPENWIKI_GITLAB_TOKEN}` (a `curl --request POST` to
+`${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/merge_requests`). `OPENWIKI_GITLAB_TOKEN`
+should be configured as a **protected, masked** CI/CD variable so it is hidden
+from job logs and excluded from unprotected branches/tags.
+
+The `test/gitlab-example-security.test.ts` suite pins these invariants against
+the example file: it asserts that no `https?://[^/\s]+@` credential-in-URL
+pattern is present, and that the example contains `set +x`,
+`credential.helper="$credential_helper"`, a `<<'EOF'` heredoc,
+`"$OPENWIKI_GITLAB_TOKEN"`, and the bare-host push URL
+`https://${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git`.
 
 ### What the scheduled job does
 
@@ -391,6 +436,13 @@ The shared LangSmith thread grouping that gives one trace thread per update is
 pinned by the repository-runner suite, not the scheduling suite; see
 [repository generation](../workflows/repository-generation.md) and
 [testing overview](../testing/overview.md) for those tests.
+
+The GitLab example's secure-credential invariants are pinned by
+`test/gitlab-example-security.test.ts`, which asserts the example contains no
+credential-in-URL `https?://[^/\s]+@` pattern and still embeds `set +x`,
+`credential.helper="$credential_helper"`, the `<<'EOF'` heredoc,
+`"$OPENWIKI_GITLAB_TOKEN"`, and the bare-host push URL
+`https://${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git`.
 
 ## Related pages
 

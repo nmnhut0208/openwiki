@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:13d6474e9c8cc8a77c7996b44c47a47d79867244f33a56f76efad14a88dc9db3",
+  "pageVersion": "sha256:e15ccdb1b79e4a8ff83b0917d45c85529e8fd19b3d7bb441bb62627db6e33f8c",
   "claims": [
     {
       "id": "claim_5836585e22d244e79875961ea0a09258",
@@ -327,10 +327,66 @@
           "version": "repo-lines-v1:sha256:820637df890b0719e40ba513d9cda87da0f398676f1d2230d04ebe6ff9f1faf3:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ1ZDFlODdjOTNiZGI0MzY0Yjg5ZWU3NjY0MWJmNDNmZTY2Y2M2MzA4YTVlYmRhMjg4YTk0MTE0MDI2MmJhOWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY1MWMzZGY0YzE0Mjc0ZjA1OWJkNDJmNDliZTU4MWIxMDJkNTQzOGFiMzA0YzJiNjA1MDkyMWRkYWRlMDk1ZjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMxZWIwYWJiNTFhMDZiYWU3ZWRjZDBkMTQzZmRlYTNiZTk3N2FhY2EzZjIxMTQ5MDUzYjkyMmJjMzFkM2MxMGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjExNzY0Y2I0MDU0YWUwNWIwNDdlNjdmMjNlYWZlY2E0ZDRhNGJlNzY0MDhkN2FhZGY2ZjljMjMyZDVlZTZmYjgifQ"
         }
       ]
+    },
+    {
+      "id": "claim_c70b61a4312f4360ad80ced76fe30bb2",
+      "statement": "The Quickstart 'Operate and configure it' task-routing table routes a coding agent that wants to patch a transitive dependency vulnerability to the Dependency Security and Vulnerability Overrides page at /openwiki/operations/dependency-security.md, covering pnpm-workspace.yaml overrides, the minimumReleaseAgeExclude admission list, and .trivyignore source-level mitigations for upstream CVEs that lack a patched release.",
+      "evidence": [
+        {
+          "resource": "repo://.trivyignore",
+          "version": "repo-file-v1:sha256:9354ffe4bb274f4ee9795f85911fd0c8a7176dacb029c6bc93abe53059107f2c"
+        },
+        {
+          "resource": "repo://pnpm-workspace.yaml",
+          "version": "repo-file-v1:sha256:9710d1a17616e8c6680b4e38155394af1a984da7bca4180447c56028cadd2afe"
+        }
+      ]
+    },
+    {
+      "id": "claim_8541b0f1e8da44a78ee095ee5f513a42",
+      "statement": "The Quickstart 'Operate and configure it' task-routing table routes a coding agent that wants to set up scheduled self-update in CI and the docs-PR workflow to the CI Scheduling and Self-Update page at /openwiki/operations/ci-scheduling.md, noting the GitLab CI example's secure push-credential handling (ephemeral credential.helper, quoted heredoc, bare-host push URL).",
+      "evidence": [
+        {
+          "resource": "repo://examples/openwiki-update.gitlab-ci.yml#L25-L44",
+          "version": "repo-lines-v1:sha256:aec7c0e3c668f8b16b899c1c495690af780b02d71df1ce9fd29fa80307c1cfce:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMwMDM2N2JkMDk5M2UzNTIyM2I4NGI1YzMxMDVkMDQwMTcxNjcxYzA2NzIyMDJlNGZmYmQ1NzAwNDkxNWExNzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRhNmQ4MDg0YjlmMzRmNDA0MTNjZGQyMGVlYjUxYTlmNDQ2M2QzOWIyNGY2MTFkYjkwYjRmYjM0YTNlNTBkZjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdlM2UyYjdlNDYyZTg4MGE2ODQzNTM3YTAwZGE4MmM2ZjA1ODBlMmZkMzIxNTU5Yjg2OGIxMWZiZTZiYmZjMjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhhMGM4MGYzYTY2ZGJlOTIwOTMyZjNkM2IwOTk0Nzg1NjIxZjRlNmI5NWM0OTE3ZjA2Y2FlM2Q4Mjg2OGRjMjUifQ"
+        },
+        {
+          "resource": "repo://test/gitlab-example-security.test.ts#L1-L27",
+          "version": "repo-lines-v1:sha256:3f18612241bbc244a8c82eef7d1ce17d14e1ac194934f1c796f45b8a557ab5b7:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlYmFiYTYzODM0OWFiMGU5MGQ0Yzc5OTY4Nzc3ZDk4YTE3YjMwNTU1MmI1NjhlYzA3YzM2MmFhMjA5N2U3ZTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_91d6169248cb42a0915d3383066267eb",
+      "statement": "The Quickstart 'Understand the system' task-routing table routes a coding agent that wants to understand the agent runtime to the Agent Runtime, Models, and Middleware page at /openwiki/architecture/agent-runtime.md, noting it covers the conversation-history mount and the agent-backend glob-safety pre-validation (parenthesized-pattern rejection and MAX_GLOB_BRACE_NESTING brace-nesting caps).",
+      "evidence": [
+        {
+          "resource": "repo://src/agent/agent-backend.ts#L20-L42",
+          "version": "repo-lines-v1:sha256:af6172d39233af791e59b6180d7fef82847391a0d520e464ba5eb69dde0bb8c7:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczOGQ0OGM2ZjRmODJmODJkYzJkMjNkMDZlNzMwNTI1NTFkNjc5MDhlYjZmN2UyNGIyYmYxMmVkYzAyODlhZjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVlM2U3OWY5YjU3MTc0MzYwOWQzNDYzYjQ0ZjU4Y2I1YmIzZTMxNmY3OTFjZmJmZDllOTVkNTA5MTlhOWFlYjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIwZTBiNjI4NTQ5NmY1M2VkZGYxMGU1N2JiYmU0MTNiNTcyZmNkZGIxMTM3MmQ3ZDI2MWU1N2U5YTA3ZDQ3YzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMxMGE3YzI3ZjFmYWVjMjc3MDQwZmQwZTQwN2U2NGYwYWY5MTM5NzkxZDA1MzUxZWZkODNhYWRjOTExZDZlYmEifQ"
+        },
+        {
+          "resource": "repo://test/agent/conversation-history-offload.test.ts#L1-L40",
+          "version": "repo-lines-v1:sha256:9de18ea77667659dcbcc7d17825118ee428b47fdfd86fd1778db0368547e8721:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUzNTU1Y2NhYWQwMTYxMDdlNzg0ZmY3N2ViMDMwOTQ3ZTY1NjRmYmZjMDhmZmJkODQ1M2UwYWE5OWNhYzNiYmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4ZTNmZTdjNTE2YTQ0MTZkMDA5YzA1ZGQ3ZTRjZmUyMDFkMzcyNzgwMzUzZmE0ZDFlMTFmMzg1MDRiMTA2MzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIyOWMwNGNiY2Y1ODYwNGRkZTQ1MDMwMjgxYmJiOGU1MTFkYjcyNjc4ZTA3ODkzNjdlYTdjNDdlMGE2ZmJiNzUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1bec5b918e644e679e50a04e68904b75",
+      "statement": "The Quickstart 'Test your changes' task-routing table routes a coding agent that wants to understand the test layout and how to run and scope tests to the Testing Guide at /openwiki/testing/overview.md, noting it includes the conversation-history-offload glob-safety and gitlab-example-security suites.",
+      "evidence": [
+        {
+          "resource": "repo://test/agent/conversation-history-offload.test.ts#L1-L40",
+          "version": "repo-lines-v1:sha256:9de18ea77667659dcbcc7d17825118ee428b47fdfd86fd1778db0368547e8721:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUzNTU1Y2NhYWQwMTYxMDdlNzg0ZmY3N2ViMDMwOTQ3ZTY1NjRmYmZjMDhmZmJkODQ1M2UwYWE5OWNhYzNiYmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4ZTNmZTdjNTE2YTQ0MTZkMDA5YzA1ZGQ3ZTRjZmUyMDFkMzcyNzgwMzUzZmE0ZDFlMTFmMzg1MDRiMTA2MzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIyOWMwNGNiY2Y1ODYwNGRkZTQ1MDMwMjgxYmJiOGU1MTFkYjcyNjc4ZTA3ODkzNjdlYTdjNDdlMGE2ZmJiNzUifQ"
+        },
+        {
+          "resource": "repo://test/gitlab-example-security.test.ts#L1-L27",
+          "version": "repo-lines-v1:sha256:3f18612241bbc244a8c82eef7d1ce17d14e1ac194934f1c796f45b8a557ab5b7:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlYmFiYTYzODM0OWFiMGU5MGQ0Yzc5OTY4Nzc3ZDk4YTE3YjMwNTU1MmI1NjhlYzA3YzM2MmFhMjA5N2U3ZTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-11T08:06:00.631Z"
+    "at": "2026-12-03T08:07:45.574Z"
   }
 }

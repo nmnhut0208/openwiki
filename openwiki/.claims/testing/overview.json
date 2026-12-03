@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:e1821469c61ed43277dacbb584b7ab336f674d3b82932b9f99eba5fad64913b5",
+  "pageVersion": "sha256:6db59821fb4e92f2e23eda83af6f37f75fbff6addf47f97a94a1e882dc6577be",
   "claims": [
     {
       "id": "claim_fe4e1fc83ccd4d9290e42536a6e48032",
@@ -1167,10 +1167,38 @@
           "version": "repo-lines-v1:sha256:a81e4abfa91a7d642230f877cd7e17db7dde0d58fd5521c9a608caed35e27200:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhlNDcwNmNjMWU0M2E1NGE4NDM0ZjA4OWM2NzhiMmIzYjY5OTRjNGM5MmEyNjdmNzg4YWI3ZjAzNWY4Y2MyNGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZkMGEwY2NiN2QyNWI1NmVlNzdjYTQzZjAxOTBkMDVhZjhhOTUyYzNjNWVjNDQ2Y2ZlZThjMzY5NDc1YzliMTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIxNmI5MTY1MzQwOTU5ODIwZDZmYjQ4OTZlYjlmYjNhNTYyMzIxZjUwZDdmOGZkMTcxNjIzM2RmMDRjZDhiMjAifQ"
         }
       ]
+    },
+    {
+      "id": "claim_3cbfd35f0bc4418a9ee6c767950d00f7",
+      "statement": "test/agent/conversation-history-offload.test.ts pins the OpenWikiCompositeBackend glob-safety pre-validation the agent backend applies before routing to the underlying CompositeBackend: it rejects parenthesized glob patterns (+(*a), **/+(*a).ts, {+(*a),*.ts}, …) with 'Parenthesized glob patterns are disabled for safety.' before glob or grep is ever called (tested against /, /skills/, and the /conversation_history/ mount for both docsOnly modes), caps brace nesting at MAX_GLOB_BRACE_NESTING (100) so a 101-deep {…} nesting is rejected with 'Glob pattern nesting is too deep.' before expansion, preserves ordinary file filters (src/**/*.{ts,tsx}) and literal grep queries unchanged, and converts a RangeError('Maximum call stack size exceeded') thrown by a broad glob (**/*) into a bounded tool error ('Glob search was too broad. Retry with a narrower path or pattern.'). It also pins the docs-only conversation-history offload isolation: the summarization middleware writes an offload through CONVERSATION_HISTORY_MOUNT (/conversation_history/session_….md) and the file lands in the host historyDir outside the documented repository, follow-up offloads append via edit, and the agent can read the offloaded history back through the same virtual path — for both docsOnly and chat runs — while the docs-only guard still refuses a non-OpenWiki write. Finally it pins the agent-layer tool write denial: AGENT_FILESYSTEM_PERMISSIONS carries a deny rule for writes to ${CONVERSATION_HISTORY_MOUNT}** so a prompt injection in an analyzed repository cannot persist attacker content that a later summarization turn reads back, the /skills/** mount stays read-only, and a companion test drives the installed createSummarizationMiddleware without a historyPathPrefix override to capture the real offload path, asserting CONVERSATION_HISTORY_MOUNT stays in sync with deepagents' default so a dependency bump that moves the default fails the test instead of silently reintroducing #496.",
+      "evidence": [
+        {
+          "resource": "repo://src/agent/agent-backend.ts",
+          "version": "repo-file-v1:sha256:45d3b02b7113611bde8ded09cb2987d0f2e7c6d9eb7523a5b94e72763836c516"
+        },
+        {
+          "resource": "repo://test/agent/conversation-history-offload.test.ts",
+          "version": "repo-file-v1:sha256:877acaa4e06433a455c41bb5fa39b1de77c02a246547c4e614077f9afa04798f"
+        }
+      ]
+    },
+    {
+      "id": "claim_2d50fc5270b348b3b3c88706f82c400c",
+      "statement": "test/gitlab-example-security.test.ts pins the GitLab CI example's credential-helper security invariants. It parses examples/openwiki-update.gitlab-ci.yml as YAML and asserts the openwiki_update script block is an array, then asserts the example never embeds credentials in a remote URL (no https?://<user>@ match), runs set +x before the temporary credential helper can read the token, sets credential.helper=\"$credential_helper\" (a throwaway script that feeds oauth2/$OPENWIKI_GITLAB_TOKEN to git's credential protocol), quotes the helper heredoc body with <<'EOF' so the token is not expanded into the script at write time, references the token only via the protected/masked $OPENWIKI_GITLAB_TOKEN variable, and pushes over a bare host (https://${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git) rather than a credentials-in-URL form — so GitLab push credentials stay out of remote URLs and traced commands.",
+      "evidence": [
+        {
+          "resource": "repo://examples/openwiki-update.gitlab-ci.yml",
+          "version": "repo-file-v1:sha256:8e04d35a75403fd5cc2f307d74253b2d725be8e574c2ce494bec7247fda5107c"
+        },
+        {
+          "resource": "repo://test/gitlab-example-security.test.ts",
+          "version": "repo-file-v1:sha256:3f18612241bbc244a8c82eef7d1ce17d14e1ac194934f1c796f45b8a557ab5b7"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-11T08:06:00.631Z"
+    "at": "2026-12-03T08:07:45.574Z"
   }
 }
